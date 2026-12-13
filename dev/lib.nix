@@ -2,7 +2,7 @@
   lib,
   ...
 }:
-{
+rec {
   /*
     Compares 2 packages and returns `true` if the first is newer than the
     second or the same.
@@ -20,4 +20,17 @@
 
   # Pass condition with custom message and warn if it's true.
   warnIfCond = cond: msg: lib.warnIf cond msg cond;
+
+  /**
+    Compares 2 packages and returns the one with the newer version or same.
+  */
+  newestPackage = p1: p2: if isNewerOrSame p1 p2 then p1 else p2;
+
+  # Pick newest package from a list of packages.
+  newestFromList =
+    packageList:
+    lib.pipe packageList [
+      (lib.sort isNewerOrSame)
+      (lib.head) # first result == newest
+    ];
 }
