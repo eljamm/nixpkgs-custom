@@ -45,6 +45,7 @@ let
       };
       flake.systemAgnostic = {
         inherit overlays;
+        nixosModules = callPackage ./modules { };
       };
     }
   );
